@@ -12,8 +12,13 @@ SENTENCE = (
     "streak and mint the next badge."
 )
 
+# The gate requires 1-240 UTF-8 characters, not only white space.
+MAX_CHARS = 240
+
 
 def main() -> None:
+    if not 1 <= len(SENTENCE) <= MAX_CHARS or not SENTENCE.strip():
+        raise ValueError("sentence fails the 1-240 character gate")
     output_dir = "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
